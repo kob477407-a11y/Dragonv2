@@ -1,0 +1,133 @@
+-- Dragon Hub (FAKE HACK UI)
+-- Author: Dragon
+
+local player = game.Players.LocalPlayer
+local gui = Instance.new("ScreenGui", player.PlayerGui)
+gui.Name = "DragonHub"
+
+-- Loading Screen
+local loading = Instance.new("Frame", gui)
+loading.Size = UDim2.new(1,0,1,0)
+loading.BackgroundColor3 = Color3.fromRGB(0,0,0)
+
+local loadText = Instance.new("TextLabel", loading)
+loadText.Size = UDim2.new(1,0,1,0)
+loadText.Text = "Loading Dragon Hub..."
+loadText.TextColor3 = Color3.fromRGB(255,255,255)
+loadText.BackgroundTransparency = 1
+loadText.Font = Enum.Font.GothamBold
+loadText.TextScaled = true
+
+task.wait(1.2)
+loading:Destroy()
+
+-- Main Frame
+local main = Instance.new("Frame", gui)
+main.Size = UDim2.new(0, 760, 0, 480)
+main.Position = UDim2.new(0.18, 0, 0.2, 0)
+main.BackgroundColor3 = Color3.fromRGB(20,20,20)
+main.BorderSizePixel = 0
+main.Active = true
+main.Draggable = true
+Instance.new("UICorner", main).CornerRadius = UDim.new(0,14)
+
+-- Sidebar
+local sidebar = Instance.new("Frame", main)
+sidebar.Size = UDim2.new(0, 190, 1, 0)
+sidebar.BackgroundColor3 = Color3.fromRGB(14,14,14)
+Instance.new("UICorner", sidebar)
+
+-- Author Label
+local author = Instance.new("TextLabel", sidebar)
+author.Text = "Author: Dragon"
+author.Size = UDim2.new(1,0,0,45)
+author.BackgroundTransparency = 1
+author.TextColor3 = Color3.fromRGB(255,255,255)
+author.Font = Enum.Font.GothamBold
+author.TextScaled = true
+
+-- Content Area
+local content = Instance.new("Frame", main)
+content.Position = UDim2.new(0,190,0,0)
+content.Size = UDim2.new(1,-190,1,0)
+content.BackgroundTransparency = 1
+
+-- Create Tab System
+local function createTab(name, y)
+    local btn = Instance.new("TextButton", sidebar)
+    btn.Size = UDim2.new(1,0,0,42)
+    btn.Position = UDim2.new(0,0,0,y)
+    btn.Text = name
+    btn.BackgroundColor3 = Color3.fromRGB(35,35,35)
+    btn.TextColor3 = Color3.fromRGB(255,255,255)
+    btn.Font = Enum.Font.GothamBold
+    btn.TextScaled = true
+
+    local page = Instance.new("Frame", content)
+    page.Size = UDim2.new(1,0,1,0)
+    page.Visible = false
+    page.BackgroundTransparency = 1
+
+    btn.MouseButton1Click:Connect(function()
+        for _,v in pairs(content:GetChildren()) do
+            if v:IsA("Frame") then v.Visible = false end
+        end
+        page.Visible = true
+    end)
+
+    return page
+end
+
+-- Create Toggle
+local function toggle(parent, text, y)
+    local btn = Instance.new("TextButton", parent)
+    btn.Size = UDim2.new(0, 300, 0, 45)
+    btn.Position = UDim2.new(0, 40, 0, y)
+    btn.BackgroundColor3 = Color3.fromRGB(45,45,45)
+    btn.TextColor3 = Color3.fromRGB(255,255,255)
+    btn.Font = Enum.Font.GothamBold
+    btn.TextScaled = true
+
+    local state = false
+    btn.Text = text .. " : OFF"
+
+    btn.MouseButton1Click:Connect(function()
+        state = not state
+        btn.Text = text .. (state and " : ON" or " : OFF")
+    end)
+end
+
+-- Tabs
+local farm = createTab("Farm", 60)
+local boss = createTab("Boss", 105)
+local raid = createTab("Raid", 150)
+local pvp = createTab("PvP", 195)
+local sea = createTab("Sea Travel", 240)
+
+farm.Visible = true
+
+-- FARM TAB
+toggle(farm, "Auto Farm Level", 40)
+toggle(farm, "Auto Quest", 95)
+toggle(farm, "Fast Attack", 150)
+toggle(farm, "Auto Chest", 205)
+
+-- BOSS TAB
+toggle(boss, "Auto Boss", 40)
+toggle(boss, "Auto Kill Boss", 95)
+toggle(boss, "Boss Finder", 150)
+
+-- RAID TAB
+toggle(raid, "Auto Raid", 40)
+toggle(raid, "Auto Awakening", 95)
+toggle(raid, "Fast Raid Clear", 150)
+
+-- PVP TAB
+toggle(pvp, "PvP Assist", 40)
+toggle(pvp, "Auto Dodge", 95)
+toggle(pvp, "Aim Helper", 150)
+
+-- SEA TAB
+toggle(sea, "Teleport Sea 1", 40)
+toggle(sea, "Teleport Sea 2", 95)
+toggle(sea, "Teleport Sea 3", 150)
